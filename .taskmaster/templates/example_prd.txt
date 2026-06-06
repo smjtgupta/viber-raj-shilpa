@@ -1,0 +1,226 @@
+<context>
+# Overview
+A personal teaching website for Raj & Shilpa Mehta — a married couple offering meditation, Jyotisha (Vedic astrology), Yoga & Sadhana, and Vedic Wisdom teachings. The site should function as a dignified digital home for their shared practice: allowing visitors to learn about their offerings, read teachings, book yoga sessions, make payments, and connect with their work. The audience spans all ages (teens to seniors) and comfort levels with technology, so the design must be warm, accessible, and dead simple.
+
+# Core Features
+
+## 1. Public Homepage & Information Pages
+- **What it does**: Presents Raj & Shilpa, their services (Meditation, Jyotisha, Yoga, Vedic Wisdom), teacher bios, and a featured teaching (video/essay).
+- **Why it's important**: First impressions happen here. Must communicate credibility, warmth, and clarity about who they are and what they offer — without overwhelming visitors.
+- **How it works**: Next.js static/page router with SSR for SEO. Hero section with image carousel, service pillars cards, teacher bios with placeholder portrait photos, CTA sections, and a featured teaching block. Fully responsive grid layouts.
+
+## 2. Yoga Session Booking & Calendar Integration
+- **What it does**: Allows visitors to browse available yoga session times and book directly.
+- **Why it's important**: The primary conversion action. Makes the service real and accessible.
+- **How it works**: Embed a calendar solution (Cal.com self-hosted or Calendly API). Show available slots, collect name/email/phone, send confirmation. Timezone-aware. Optionally sync with Google Calendar / iCal on the admin side.
+
+## 3. Multi-Provider Payment Processing
+- **What it does**: Accept payments for yoga sessions, Jyotisha consultations, donations, or workshops via Venmo, Stripe, and Zelle.
+- **Why it's important**: Different users prefer different payment methods. Offering all three removes friction.
+- **How it works**: Checkout flow that presents payment options at booking or checkout time:
+  - **Stripe**: Primary card processor — Stripe Checkout (or Elements) for credit/debit cards. Webhooks for payment confirmation and booking finalization.
+  - **Venmo**: Via Stripe's Venmo payment method integration (if available in the US) or simple redirection to the Venmo handle/business profile. If direct API not feasible, display Venmo QR code / handle alongside other methods.
+  - **Zelle**: Display Zelle details (email/phone linked to account) for manual transfer. Mark booking as confirmed upon manual verification or trust-based confirmation.
+
+## 4. Teachings / Content Section
+- **What it does**: A lightweight content hub for featured videos, essays, or guided meditation audio.
+- **Why it's important**: Demonstrates depth and builds trust. Gives returning visitors a reason to come back.
+- **How it works**: Simple CMS-backed or markdown-based pages. Featured teaching on homepage; archive page for past teachings. Video embeds (YouTube/Vimeo), audio players, and formatted text.
+
+## 5. Contact & Inquiry Forms
+- **What it does**: Allows visitors to reach out for private guidance, workshop invitations, or general questions.
+- **Why it's important**: Not every visitor is ready to book. A low-friction contact path is essential.
+- **How it works**: Form with name, email, phone (optional), message. Sends notification email via Resend / SendGrid / SMTP. Honeypot + rate limiting for spam prevention.
+
+# User Experience
+
+## User Personas
+1. **The Seeker (Ages 25–50)**: Meditates occasionally, exploring spiritual/self-development. Wants a free meditation or low-commitment intro.
+2. **The Senior Practitioner (Ages 55+)**: Serious about daily sadhana. Interested in Yoga, Jyotisha, or advanced teachings. May be less tech-savvy — needs clear, large text and simple flows.
+3. **The Organizer (Ages 30–60)**: Wants to invite Raj & Shilpa to lead a workshop or talk at their community/center. Needs contact info and a clear "Invite" path.
+4. **The Student (Ages 16–24)**: Curious about meditation or yoga, limited budget. Attracted by free offerings.
+
+## Key User Flows
+- **Flow A — Book a Yoga Session**: Landing → Services → Yoga → View calendar → Select time → Fill details → Choose payment (Venmo/Stripe/Zelle) → Pay → Confirmation → Email/SMS reminder.
+- **Flow B — Explore Teachings**: Landing → Scrolling → "Explore Teachings" CTA → Teaching detail → Watch/Read → Inspired to book.
+- **Flow C — Contact for Jyotisha**: Landing → Services → Jyotisha → "Seek guidance" → Contact form → Raj receives email → Follow-up.
+- **Flow D — Invite for Workshop**: Landing → "Invite a Teaching" → Contact form with details → Follow-up.
+
+## UI/UX Considerations
+- **Design Language**: Warm, earthy, minimal. Colors drawn from the mockup — paper (#fbfaf5), warm (#f2eadb), accent (#8b5e34), accent-dark (#5d3b1d), muted (#60645a), ink (#1f211c), line (#ded6c8). Typography: Georgia/serif for headings, Arial/sans-serif for body.
+- **Accessibility**: WCAG 2.1 AA minimum. Good contrast ratios (test ink-on-paper, accent-on-warm, white-on-accent). Focus indicators. Semantic HTML. Keyboard-navigable booking flow. Screen-reader-friendly forms. No auto-playing video. Alt text on all images. Minimum touch target 44x44px.
+- **Responsiveness**: Mobile-first. Single-column on small screens, multi-column grid on tablet/desktop. Navigation collapses to hamburger menu below 900px. Booking flow works on mobile.
+- **Performance**: Core Web Vitals green. Next.js Image optimization. Lazy loading. Minimal JS bundle. Static generation where possible.
+- **Simplicity**: Every page has exactly one primary action (CTA). No popups, no chat widgets, no autoplay. The site should feel like a calm room, not a marketplace.
+</context>
+<PRD>
+# Technical Architecture
+
+## Frontend
+- **Framework**: Next.js 14+ (App Router) with TypeScript.
+- **Styling**: Tailwind CSS with a custom theme matching the warm, earthy palette.
+- **UI Components**: Radix UI primitives (Dialog for booking modal, DropdownMenu for nav, Form components). No heavy component library — keep the bundle lean.
+- **State Management**: React state + URL search params for booking flow. Server components for static pages.
+- **Animation**: Framer Motion for subtle entrance animations on scroll (cards, carousel).
+- **Forms**: React Hook Form + Zod for validation.
+
+## Backend / Data
+- **Database**: PostgreSQL via Supabase (or Planetscale if MySQL preferred). Used for bookings, contacts, and content.
+- **ORM**: Prisma or Drizzle for type-safe db access.
+- **Auth**: NextAuth.js / Auth.js for admin authentication (simple email magic link or Google OAuth).
+- **File Storage**: Supabase Storage or AWS S3 for teacher photos, teaching media.
+- **CMS**: For teachable content, either:
+  - Sanity / Contentful (headless CMS — better for non-technical content editors), OR
+  - Local MDX files with a simple admin interface (lighter, but requires dev editing).
+
+## Booking & Calendar
+- **Calendar Integration**: Cal.com (self-hosted or cloud) for scheduling. Embed via `<Cal />` component or build custom with a lighter solution:
+  - Custom: Store availability in DB, render time slots via server component, sync with Google Calendar API on admin side.
+  - Alternative: Calendly embed for MVP, migrate to self-hosted Cal.com later.
+- **iCal/Google Sync**: Provide `.ics` download on confirmation. Optionally admin can sync bookings to their personal Google Calendar.
+
+## Payments
+- **Stripe**: Stripe Checkout Sessions for card payments. Webhooks to confirm booking status. Store `paymentIntentId` and status on Booking record.
+- **Venmo**: For MVP, display Venmo handle/QR code at checkout. User selects Venmo, sees instructions to send payment, then marks as "I've sent it" — admin manually confirms. Future: Stripe's Venmo payment method if/when enabled.
+- **Zelle**: Display Zelle recipient details. Same manual confirmation pattern as Venmo for MVP. Future: Plaid integration (unlikely needed).
+
+## Email / Notifications
+- **Transactional Emails**: Resend or SendGrid. Booking confirmation, reminder 24h before, admin notification on new booking/contact.
+- **Templates**: React Email for building email templates in JSX.
+
+## Infrastructure
+- **Hosting**: Vercel (ideal for Next.js). Automatic preview deployments per branch.
+- **Domain**: Custom domain (e.g., rajandshilpa.com). Vercel handles SSL, CDN.
+- **Environment Variables**: All secrets in Vercel Environment Variables. `.env.example` in repo.
+
+## Data Model (Simplified)
+```
+User (admin)        — id, name, email, role
+Booking             — id, name, email, phone, serviceType, dateTime, duration, status, paymentMethod, paymentIntentId, amount, notes, createdAt
+ContactSubmission   — id, name, email, phone, subject, message, read, createdAt
+Teaching            — id, title, slug, type (video|essay|audio), url, excerpt, body, published, featured, createdAt
+Availability        — id, dayOfWeek, startTime, endTime, maxBookings, active
+```
+
+# Development Roadmap
+
+## Phase 1 — MVP: Public Site + Booking + Payments
+The goal is a live, usable site with the complete booking-to-payment flow.
+
+### Pages
+- [ ] Homepage: Hero with carousel, service pillars, teacher bios (placeholder images), "Start here" CTAs, featured teaching block, footer.
+- [ ] Yoga page: Description, pricing, CTA to book.
+- [ ] Jyotisha page: Description, CTA to contact/inquire.
+- [ ] Meditation page: Description, CTA to join free meditation.
+- [ ] Vedic Wisdom page: Description, teaching previews.
+- [ ] Contact page: Form for general inquiries and "Invite us" requests.
+
+### Booking & Payments
+- [ ] Calendar view showing available yoga session slots.
+- [ ] Booking form (name, email, phone, optional notes).
+- [ ] Checkout / payment selection screen (Stripe / Venmo / Zelle).
+- [ ] Stripe Checkout integration — create session on booking, confirm via webhook.
+- [ ] Venmo instructions + confirmation flow.
+- [ ] Zelle instructions + confirmation flow.
+- [ ] Booking confirmation page + email notification.
+- [ ] Admin dashboard (password-protected / NextAuth): view bookings, mark as confirmed, manage availability.
+
+### Content
+- [ ] Featured teaching section on homepage (hardcoded for MVP).
+- [ ] Basic teaching archive page.
+
+### Admin
+- [ ] Authentication via NextAuth.js (email magic link).
+- [ ] Simple admin dashboard: list of bookings, contact submissions.
+- [ ] Ability to update availability (day/time slots) via admin page.
+
+## Phase 2 — Content CMS & Polish
+- [ ] Replace hardcoded teaching with Sanity/Contentful CMS.
+- [ ] Replace placeholder teacher photos with real images (optimized via Next/Image).
+- [ ] Rich media: audio player for guided meditations, video embeds for teachings.
+- [ ] Blog / teachings full archive with categories.
+- [ ] Teacher bio editing from admin panel.
+- [ ] Newsletter signup (ConvertKit / Mailchimp integration).
+
+## Phase 3 — Advanced Features
+- [ ] Group workshop / event booking (multiple attendees per slot).
+- [ ] Recurring booking support (e.g., weekly yoga).
+- [ ] Stripe Venmo as direct payment method (not manual).
+- [ ] SMS reminders (Twilio).
+- [ ] Multi-language support (Spanish and/or Hindi).
+- [ ] Donation page with one-time / recurring options.
+- [ ] Student portal: login to view past bookings, session history.
+
+# Logical Dependency Chain
+
+1. **Project scaffold**: Next.js + Tailwind + TypeScript + Prisma + Supabase. Deploy to Vercel. Confirm a "Hello World" page loads at the custom domain.
+2. **Data layer**: Database schema (Booking, ContactSubmission, Availability). Prisma migrations. Seed script for admin user + sample availability.
+3. **Auth**: NextAuth.js setup — admin login via magic link. Protect admin routes.
+4. **Homepage (static)**: HTML/CSS build of the homepage using mocked content. This gives an immediately visible, share-able front-end that looks like the final product. Use placeholder images and hardcoded text. Responsive, accessible.
+5. **Service pages**: Lightweight static pages for Yoga, Jyotisha, Meditation, Vedic Wisdom, Contact.
+6. **Booking flow — calendar**: Backend API + frontend component for available time slots.
+7. **Booking flow — form**: Booking form with validation. Store in DB. Show confirmation page.
+8. **Stripe payments**: Stripe Checkout integration. Webhook handler to mark booking as paid. Confirmation email.
+9. **Venmo / Zelle flows**: Display instructions at checkout. "Mark as paid" button. Admin manual confirmation.
+10. **Admin dashboard**: View bookings, contacts. Update availability. Confirm/reject bookings.
+11. **Teaching content**: Featured teaching on homepage. Archive page.
+12. **Email notifications**: Resend setup. Booking confirmation, reminder, admin notification.
+13. **Admin notification**: New booking/contact triggers email to Raj & Shilpa.
+14. **Final polish**: Accessibility audit (axe DevTools), Core Web Vitals check, copy review, image optimization.
+
+# Risks and Mitigations
+
+| Risk | Mitigation |
+|---|---|
+| **Venmo/Zelle manual confirmation is clunky** | Accept this as MVP reality. Clearly communicate the flow to users. Pre-fill Stripe as default. Add Stripe Venmo method when available in their account. |
+| **Low-tech users struggle with booking flow** | Keep form minimal. Add tooltips and clear error messages. Offer "Email us to book" fallback. |
+| **Calendar sync complexity** | Start with simple database-driven availability. Don't over-engineer calendar sync in Phase 1. |
+| **SEO visibility for a new site** | Next.js SSR gives a strong baseline. Submit sitemap to Google Search Console. Blog/teachings content builds organic traffic over time. |
+| **Maintenance burden after launch** | Use well-known, stable tech (Next.js, Supabase, Stripe). Minimize custom code. Prefer configuration over code. |
+| **Spam form submissions** | Honeypot field + rate limiting (Vercel KV or middleware). Cloudflare Turnstile for captcha if needed. |
+
+# Appendix
+
+## Design Reference
+- **Color Palette**: Derived from `raj_shilpa_homepage_mockup.html`
+  | Token | Hex | Usage |
+  |---|---|---|
+  | `paper` | `#fbfaf5` | Page background |
+  | `warm` | `#f2eadb` | Section highlight bg |
+  | `line` | `#ded6c8` | Borders, dividers |
+  | `card` | `#ffffff` | Card backgrounds |
+  | `ink` | `#1f211c` | Primary text |
+  | `muted` | `#60645a` | Secondary text |
+  | `accent` | `#8b5e34` | Buttons, links, highlights |
+  | `accent-dark` | `#5d3b1d` | Accent hover, dark text on accent |
+
+- **Typography**: Georgia / serif for display headings. Arial / system sans-serif for body and UI. Max body width ~700px for readability.
+- **Border Radius**: Rounded but not extreme — 16–28px for cards, 999px for pill buttons.
+- **Feel**: Warm, restrained, editorial. Generous whitespace. Images support content.
+- **Photo direction**: Portraits and teaching scenarios. Gradients as stand-in until real photos are provided.
+
+## Accessibility Targets
+- WCAG 2.1 Level AA
+- Contrast ratio minimum 4.5:1 for normal text, 3:1 for large text
+- All forms: labels, error announcements, focus management
+- Responsive down to 320px viewport width
+- Respects `prefers-reduced-motion`
+- Skip-to-content link on every page
+
+## Tech Stack Summary
+| Layer | Choice |
+|---|---|
+| Framework | Next.js 14+ (App Router) + TypeScript |
+| Styling | Tailwind CSS |
+| UI Primitives | Radix UI |
+| Forms | React Hook Form + Zod |
+| Animation | Framer Motion (subtle) |
+| Database | PostgreSQL (Supabase) |
+| ORM | Prisma |
+| Auth | NextAuth.js |
+| Payments | Stripe (primary), Venmo + Zelle (manual) |
+| Calendar | Custom DB-driven or Cal.com |
+| Email | Resend |
+| Hosting | Vercel |
+| Analytics | Vercel Analytics or Plausible |
+</PRD>

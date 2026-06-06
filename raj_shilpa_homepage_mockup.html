@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Raj & Shilpa Mehta — Homepage Concept</title>
+  <style>
+    :root {
+      --ink: #1f211c;
+      --muted: #60645a;
+      --paper: #fbfaf5;
+      --warm: #f2eadb;
+      --line: #ded6c8;
+      --accent: #8b5e34;
+      --accent-dark: #5d3b1d;
+      --card: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.55;
+    }
+
+    .note {
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      color: #6e6a60;
+      background: #fff8e8;
+      border-bottom: 1px solid var(--line);
+      padding: 10px 20px;
+      text-align: center;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(251, 250, 245, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(222, 214, 200, 0.8);
+    }
+
+    .nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-small {
+      font-size: 18px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    nav a {
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      color: var(--ink);
+      text-decoration: none;
+      margin-left: 22px;
+    }
+
+    nav a:hover { color: var(--accent); }
+
+    .hero {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 64px 22px 54px;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 42px;
+      align-items: center;
+      min-height: 650px;
+    }
+
+    .eyebrow {
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(44px, 6vw, 76px);
+      line-height: 0.98;
+      margin: 0 0 18px;
+      font-weight: 500;
+    }
+
+    .hero h2 {
+      font-size: clamp(23px, 3vw, 34px);
+      line-height: 1.18;
+      font-weight: 400;
+      margin: 0 0 18px;
+    }
+
+    .hero p {
+      font-size: 19px;
+      color: var(--muted);
+      margin: 0 0 28px;
+      max-width: 580px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+      text-decoration: none;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      color: var(--accent-dark);
+      background: transparent;
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .lineage {
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 560px;
+    }
+
+    .carousel {
+      position: relative;
+      height: 560px;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #ddd;
+      box-shadow: 0 22px 60px rgba(48, 37, 24, 0.18);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 900ms ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 26px;
+      color: white;
+    }
+
+    .slide.active { opacity: 1; }
+
+    /*
+      Replace these gradient placeholder backgrounds with real photos.
+      For example:
+      background-image: linear-gradient(...), url("photos/raj-leading-meditation.jpg");
+      background-size: cover;
+      background-position: center;
+    */
+    .s1 { background: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.68)), radial-gradient(circle at 30% 20%, #bfa77e, #5f4b38 55%, #2b2823); }
+    .s2 { background: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.68)), radial-gradient(circle at 65% 25%, #c8b99a, #7d674f 55%, #302820); }
+    .s3 { background: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.68)), radial-gradient(circle at 40% 30%, #d7c8a4, #8b6b4f 52%, #2c2420); }
+    .s4 { background: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.68)), radial-gradient(circle at 55% 18%, #d5b98b, #806345 58%, #2a221d); }
+    .s5 { background: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.68)), radial-gradient(circle at 45% 30%, #e0d1ae, #917257 55%, #2b211c); }
+
+    .photo-label {
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      margin-bottom: 8px;
+    }
+
+    .slide h3 {
+      font-size: 28px;
+      line-height: 1.1;
+      margin: 0 0 8px;
+      font-weight: 500;
+    }
+
+    .slide p {
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+      color: rgba(255,255,255,0.88);
+      margin: 0;
+      max-width: 480px;
+    }
+
+    .dots {
+      position: absolute;
+      right: 24px;
+      top: 24px;
+      display: flex;
+      gap: 7px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.8);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .dot.active { background: white; }
+
+    section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 56px 22px;
+    }
+
+    .section-title {
+      max-width: 760px;
+      margin-bottom: 30px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1.05;
+      font-weight: 500;
+      margin: 0 0 14px;
+    }
+
+    .section-title p {
+      font-family: Arial, sans-serif;
+      color: var(--muted);
+      font-size: 17px;
+      margin: 0;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px;
+      min-height: 210px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      font-weight: 500;
+    }
+
+    .card p {
+      font-family: Arial, sans-serif;
+      color: var(--muted);
+      font-size: 15.5px;
+      margin: 0;
+    }
+
+    .teachers {
+      background: var(--warm);
+      max-width: none;
+      margin-top: 30px;
+    }
+
+    .teachers-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 64px 22px;
+    }
+
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .teacher-card {
+      background: rgba(255,255,255,.74);
+      border: 1px solid rgba(222, 214, 200, 0.9);
+      border-radius: 28px;
+      padding: 28px;
+    }
+
+    .portrait {
+      height: 240px;
+      border-radius: 22px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+      color: white;
+      background: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.55)), radial-gradient(circle at 50% 25%, #bba072, #746045 55%, #32291f);
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .portrait.shilpa {
+      background: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.55)), radial-gradient(circle at 50% 25%, #d4c093, #7a6650 55%, #30271e);
+    }
+
+    .teacher-card h3 {
+      font-size: 32px;
+      margin: 0 0 8px;
+      font-weight: 500;
+    }
+
+    .teacher-card .role {
+      font-family: Arial, sans-serif;
+      color: var(--accent-dark);
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+
+    .teacher-card p {
+      font-family: Arial, sans-serif;
+      color: var(--muted);
+      font-size: 16px;
+      margin: 0;
+    }
+
+    .start-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .start-card {
+      padding: 26px;
+      border-radius: 24px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+
+    .start-card h3 {
+      font-size: 25px;
+      line-height: 1.1;
+      margin: 0 0 10px;
+      font-weight: 500;
+    }
+
+    .start-card p {
+      font-family: Arial, sans-serif;
+      color: var(--muted);
+      margin: 0 0 18px;
+      font-size: 15.5px;
+    }
+
+    .start-card a {
+      font-family: Arial, sans-serif;
+      color: var(--accent-dark);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .feature {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 28px;
+    }
+
+    .video-placeholder {
+      min-height: 300px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(0,0,0,.10), rgba(0,0,0,.55)), radial-gradient(circle at 55% 30%, #c9b483, #765d43 55%, #2b241f);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-family: Arial, sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .feature h2 {
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.06;
+      font-weight: 500;
+      margin: 0 0 14px;
+    }
+
+    .feature p {
+      font-family: Arial, sans-serif;
+      color: var(--muted);
+      font-size: 17px;
+      margin: 0 0 22px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 32px 22px;
+      text-align: center;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .teacher-grid,
+      .feature {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 38px;
+        min-height: auto;
+      }
+
+      .carousel {
+        height: 430px;
+        order: -1;
+      }
+
+      .pillars,
+      .start-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="note">
+    Mockup only: replace the names, copy, and placeholder blocks with real photos. The layout is designed so the images support the message instead of becoming random decoration.
+  </div>
+
+  <header>
+    <div class="nav">
+      <div class="brand-small">Raj & Shilpa Mehta</div>
+      <nav>
+        <a href="#meditation">Meditation</a>
+        <a href="#jyotisha">Jyotisha</a>
+        <a href="#yoga">Yoga</a>
+        <a href="#teachings">Teachings</a>
+        <a href="#events">Events</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Meditation • Jyotisha • Yoga • Vedic Wisdom</div>
+        <h1>Raj & Shilpa Mehta</h1>
+        <h2>A living path of practice and insight for modern life.</h2>
+        <p>
+          Meditation-first guidance for clarity, steadiness, dharma, and right action —
+          rooted in Guru, daily practice, Vedic study, Jyotisha, yoga, and lived experience.
+        </p>
+
+        <div class="buttons">
+          <a class="btn primary" href="#events">Join a Free Meditation</a>
+          <a class="btn" href="#teachings">Explore Teachings</a>
+        </div>
+
+        <div class="lineage">
+          Longtime students of Gurudev Sri Sri Ravi Shankar. Raj’s Jyotisha work is shaped by
+          the tradition of Pt. Sanjay Rath. Formal programs, where applicable, are listed through
+          the appropriate official channels.
+        </div>
+      </div>
+
+      <div class="carousel" aria-label="Teaching photo gallery">
+        <div class="dots" aria-hidden="true">
+          <button class="dot active" data-slide="0"></button>
+          <button class="dot" data-slide="1"></button>
+          <button class="dot" data-slide="2"></button>
+          <button class="dot" data-slide="3"></button>
+          <button class="dot" data-slide="4"></button>
+        </div>
+
+        <article class="slide s1 active">
+          <div class="photo-label">Photo idea 1</div>
+          <h3>Raj and Shilpa leading a meditation gathering</h3>
+          <p>Use this as the first image if available. It immediately says: they teach together.</p>
+        </article>
+
+        <article class="slide s2">
+          <div class="photo-label">Photo idea 2</div>
+          <h3>Raj speaking or guiding meditation</h3>
+          <p>This supports his personal authority without requiring a large block of text.</p>
+        </article>
+
+        <article class="slide s3">
+          <div class="photo-label">Photo idea 3</div>
+          <h3>Shilpa leading yoga or daily sadhana</h3>
+          <p>This makes her a visible pillar, not an add-on.</p>
+        </article>
+
+        <article class="slide s4">
+          <div class="photo-label">Photo idea 4</div>
+          <h3>In the presence of Gurudev Sri Sri Ravi Shankar</h3>
+          <p>Use only a warm, dignified photo that shows lineage without turning the page into an organizational site.</p>
+        </article>
+
+        <article class="slide s5">
+          <div class="photo-label">Photo idea 5</div>
+          <h3>Community, workshop, or public talk</h3>
+          <p>This proves they have taught real groups and are not just launching a personal brand.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>The work begins with practice.</h2>
+        <p>
+          Keep this section short. It explains the site in 20 seconds and prevents visitors from wondering
+          whether this is astrology, yoga, coaching, or a spiritual community.
+        </p>
+      </div>
+
+      <div class="pillars">
+        <div class="card" id="meditation">
+          <h3>Meditation</h3>
+          <p>The foundation of the work: steadiness, perception, and a deeper center from which life can be met.</p>
+        </div>
+        <div class="card" id="jyotisha">
+          <h3>Jyotisha</h3>
+          <p>A serious Vedic discipline for dharma, timing, temperament, karma, and life direction — not fortune-telling.</p>
+        </div>
+        <div class="card" id="yoga">
+          <h3>Yoga & Sadhana</h3>
+          <p>Daily embodied practice through yoga, breath, discipline, devotion, and integration.</p>
+        </div>
+        <div class="card">
+          <h3>Vedic Wisdom</h3>
+          <p>Teachings on mantra, dharma, mind, intellect, emotion, soul direction, and right action.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="teachers">
+      <div class="teachers-inner">
+        <div class="section-title">
+          <h2>Two teachers. Distinct strengths. One living tradition.</h2>
+          <p>
+            This is where the deeper story lives. The hero stays light; this section carries the biography.
+          </p>
+        </div>
+
+        <div class="teacher-grid">
+          <article class="teacher-card">
+            <div class="portrait">Replace with Raj portrait / teaching photo</div>
+            <h3>Raj Mehta</h3>
+            <div class="role">Meditation • Jyotisha • Vedic Wisdom • Mantra</div>
+            <p>
+              Raj is a longtime student of Gurudev Sri Sri Ravi Shankar, with decades of meditation,
+              service, and personal guidance. His work brings together meditation, Vedic study, mantra,
+              and Jyotisha in the tradition of Pt. Sanjay Rath for people seeking clarity, dharma,
+              and right action.
+            </p>
+          </article>
+
+          <article class="teacher-card">
+            <div class="portrait shilpa">Replace with Shilpa yoga / meditation photo</div>
+            <h3>Shilpa Mehta</h3>
+            <div class="role">Meditation • Yoga • Daily Sadhana • Advanced Practice</div>
+            <p>
+              Shilpa is a meditation teacher and 500-hour certified yoga teacher blessed by Gurudev
+              to teach advanced yoga programs. She brings warmth, discipline, devotion, and daily practice
+              into yoga and meditation so sadhana becomes part of life.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="events">
+      <div class="section-title">
+        <h2>Start with one clear next step.</h2>
+        <p>
+          A short homepage should not explain everything. It should help visitors choose the right doorway.
+        </p>
+      </div>
+
+      <div class="start-grid">
+        <article class="start-card">
+          <h3>Join a free meditation</h3>
+          <p>For beginners and sincere seekers who want to experience the work directly.</p>
+          <a href="#">See next session →</a>
+        </article>
+
+        <article class="start-card">
+          <h3>Seek Jyotisha guidance</h3>
+          <p>For life direction, work, relationships, timing, spiritual questions, and dharma reflection.</p>
+          <a href="#">Learn about guidance →</a>
+        </article>
+
+        <article class="start-card">
+          <h3>Invite a teaching</h3>
+          <p>For community gatherings, meditation sessions, workshops, and serious conversations.</p>
+          <a href="#">Invite Raj & Shilpa →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="teachings">
+      <div class="feature">
+        <div class="video-placeholder">Featured Video / Talk</div>
+        <div>
+          <div class="eyebrow">Featured teaching</div>
+          <h2>Why meditation is the first remedy</h2>
+          <p>
+            Use one featured video or essay here, not a long library. The goal is to show depth
+            without making the homepage heavy.
+          </p>
+          <a class="btn primary" href="#">Watch or read</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Personal teaching website for Raj & Shilpa Mehta. Rooted in the guidance of Gurudev Sri Sri Ravi Shankar.
+    Formal programs, where applicable, are linked through official channels.
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const dots = Array.from(document.querySelectorAll(".dot"));
+    let current = 0;
+
+    function showSlide(index) {
+      slides[current].classList.remove("active");
+      dots[current].classList.remove("active");
+      current = index;
+      slides[current].classList.add("active");
+      dots[current].classList.add("active");
+    }
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener("click", () => showSlide(index));
+    });
+
+    setInterval(() => {
+      showSlide((current + 1) % slides.length);
+    }, 5200);
+  </script>
+</body>
+</html>

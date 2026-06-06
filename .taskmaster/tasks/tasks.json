@@ -1,0 +1,147 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": 1,
+        "title": "Initialize Next.js Project with Tailwind, TypeScript, and Supabase",
+        "description": "Set up the foundational project structure using Next.js 14+ App Router, configure Tailwind CSS with the specified warm earthy palette, and initialize the connection to the Supabase database.",
+        "status": "completed",
+        "dependencies": [],
+        "priority": "high",
+        "details": "Initialize a new Next.js project using `create-next-app` with TypeScript and Tailwind enabled. Configure `tailwind.config.js` to include the color palette (paper: #fbfaf5, warm: #f2eadb, accent: #8b5e34, ink: #1f211c, etc.). Install Supabase client SDK and configure environment variables for database credentials. Set up Prisma ORM by defining the `schema.prisma` file with models for User, Booking, ContactSubmission, Teaching, and Availability. Initialize the database via `npx prisma migrate dev` to create tables.",
+        "testStrategy": "Run `npm run dev` to ensure the server starts without errors. Verify Tailwind class rendering by checking a sample color on the homepage. Confirm database connection by querying a dummy model in a test API route and verifying data persistence in Supabase.",
+        "subtasks": []
+      },
+      {
+        "id": 2,
+        "title": "Implement Core Layout System and Accessibility Foundation",
+        "description": "Create the reusable layout components including the navigation, footer, and container structures, ensuring WCAG 2.1 AA compliance from the start.",
+        "status": "completed",
+        "dependencies": [
+          1
+        ],
+        "priority": "high",
+        "details": "Build a root `layout.tsx` using semantic HTML (header, main, footer). Implement the navigation bar with a hamburger menu for screens <900px using Radix UI's `DropdownMenu`. Ensure all interactive elements have focus indicators and skip-to-content links. Define typography scales (Georgia for headings, Arial for body) in Tailwind config. Set up image optimization wrappers for all `<img>` tags to meet Core Web Vitals standards.",
+        "testStrategy": "Navigate the site using only a keyboard to verify tab order and focus states. Run an automated accessibility audit (e.g., `axe-core` or Lighthouse) to ensure no AA violations exist. Check responsive breakpoints at 320px, 768px, and 1024px to confirm layout stability.",
+        "subtasks": []
+      },
+      {
+        "id": 3,
+        "title": "Develop Public Static Pages (Home, Yoga, Jyotisha, Meditation, Vedic Wisdom)",
+        "description": "Construct the informational pages with responsive grid layouts, hero carousels, and service pillar cards using placeholder content.",
+        "status": "completed",
+        "dependencies": [
+          1,
+          2
+        ],
+        "priority": "high",
+        "details": "Create separate page files for `/`, `/yoga`, `/jyotisha`, `/meditation`, and `/vedic-wisdom`. Implement a `Carousel` component using Framer Motion for the homepage hero section. Use Server Components for fetching static data (teacher bios, service descriptions) to optimize SEO. Ensure all cards have alt text and sufficient contrast ratios for the ink-on-paper theme.",
+        "testStrategy": "Visit each route to verify content rendering. Use the browser inspector to confirm that server-side rendered HTML contains the expected heading tags (h1, h2). Verify that images lazy load correctly on page scroll.",
+        "subtasks": []
+      },
+      {
+        "id": 4,
+        "title": "Implement Contact Form with Validation and Spam Protection",
+        "description": "Build a multi-step contact form allowing inquiries and workshop invitations, integrated with Resend for notifications.",
+        "status": "completed",
+        "dependencies": [
+          1,
+          2
+        ],
+        "priority": "medium",
+        "details": "Create a `ContactForm` component using React Hook Form and Zod schema validation. Include fields: name, email, phone (optional), subject, message. Implement a honeypot field for spam prevention. Add a middleware to enforce rate limiting on the submission endpoint. Connect the form submission handler to an API route (`/api/contact`) that inserts data into the `ContactSubmission` table and triggers an email via Resend.",
+        "testStrategy": "Submit invalid data (e.g., malformed email) to verify Zod error messages appear. Attempt multiple rapid submissions to verify rate limiting kicks in. Check Supabase for a successful record insertion upon valid submission.",
+        "subtasks": []
+      },
+      {
+        "id": 5,
+        "title": "Design and Implement Booking Flow – Calendar Availability Logic",
+        "description": "Develop the backend logic and frontend calendar interface to display available yoga session slots based on the `Availability` table.",
+        "status": "completed",
+        "dependencies": [
+          1,
+          2
+        ],
+        "priority": "high",
+        "details": "Create an API endpoint `/api/availability` that queries the `Availability` table for current week slots. Build a frontend calendar component (using Radix primitives or custom) that renders time slots as selectable buttons. Ensure timezone awareness using `date-fns-tz`. Implement logic to hide fully booked slots based on `maxBookings`.",
+        "testStrategy": "Verify that the calendar correctly reflects the seed data from the `Availability` table. Test edge cases where a slot is fully booked or outside operating hours. Ensure time display is consistent with the user's local timezone.",
+        "subtasks": []
+      },
+      {
+        "id": 6,
+        "title": "Build Booking Form and Confirmation Flow",
+        "description": "Implement the client-side booking form to collect user details and display confirmation upon successful submission.",
+        "status": "completed",
+        "dependencies": [
+          5
+        ],
+        "priority": "high",
+        "details": "Develop a `BookingForm` component that accepts a selected date/time from the calendar. Collect name, email, phone, and optional notes. On submit, create a `booking` record in the database with status 'pending'. Redirect the user to a `confirmation` page (e.g., `/bookings/[id]/confirm`) showing the booking summary and next steps for payment.",
+        "testStrategy": "Select a valid slot and fill the form. Verify that a new row appears in the `Booking` table with status 'pending'. Confirm the redirect URL and that the confirmation page displays accurate session details.",
+        "subtasks": []
+      },
+      {
+        "id": 7,
+        "title": "Integrate Stripe Payment Processing",
+        "description": "Implement Stripe Checkout for secure card payments and set up webhooks to update booking status upon payment success.",
+        "status": "completed",
+        "dependencies": [
+          6
+        ],
+        "priority": "high",
+        "details": "Create an API route `/api/create-checkout-session` that uses the Stripe SDK to generate a Checkout Session. Pass booking ID and amount as metadata. On the frontend, redirect users to the Stripe hosted page upon form submission. Create a webhook endpoint `/api/webhook/stripe` to handle `checkout.session.completed` events, update the `Booking` status to 'paid', and store `paymentIntentId`.",
+        "testStrategy": "Initiate a test booking and click 'Pay with Card'. Verify the redirect to Stripe works. Use the Stripe Dashboard to simulate a successful payment and confirm the webhook updates the database record to 'paid'.",
+        "subtasks": []
+      },
+      {
+        "id": 8,
+        "title": "Implement Manual Payment Flows (Venmo & Zelle) & Confirmation",
+        "description": "Create UI components for Venmo and Zelle instructions and a manual confirmation mechanism for users who choose these methods.",
+        "status": "completed",
+        "dependencies": [
+          7
+        ],
+        "priority": "medium",
+        "details": "In the booking confirmation page, add a payment method selector. If 'Venmo' or 'Zelle' is selected, display the respective QR code/handle/instructions. Add a 'I have sent payment' button that changes the booking status to 'awaiting-verification'. Create an admin interface to review these and mark them as 'paid' later.",
+        "testStrategy": "Select Venmo/Zelle and verify the specific instructions render correctly. Click the 'I have sent it' button and confirm the status updates to 'awaiting-verification'. Ensure no Stripe charge is attempted for these methods.",
+        "subtasks": []
+      },
+      {
+        "id": 9,
+        "title": "Setup Admin Dashboard with NextAuth Authentication",
+        "description": "Build a secure admin area where Raj & Shilpa can view bookings, manage availability, and confirm manual payments.",
+        "status": "completed",
+        "dependencies": [
+          1,
+          6,
+          8
+        ],
+        "priority": "high",
+        "details": "Configure NextAuth.js with the 'Email' provider for magic link login. Protect admin routes using `getServerSession` checks. Create a dashboard page listing all bookings and contact submissions with filters. Allow admins to manually toggle availability slots or mark 'awaiting-verification' payments as complete. Use Radix UI for table styling.",
+        "testStrategy": "Attempt to access an admin route without logging in (should redirect). Log in via magic link, then verify the dashboard lists data correctly. Test toggling a booking status and verifying the change persists in the database.",
+        "subtasks": []
+      },
+      {
+        "id": 10,
+        "title": "Configure Email Notifications and Final Polish",
+        "description": "Integrate Resend for transactional emails (booking confirmation, admin alerts) and perform final accessibility/performance audits.",
+        "status": "in-progress",
+        "dependencies": [
+          4,
+          7,
+          8,
+          9
+        ],
+        "priority": "medium",
+        "details": "Create React Email templates for 'Booking Confirmation', 'Payment Received (Admin)', and 'Contact Form Submission'. Update the backend logic in tasks 6, 7, and 9 to trigger these emails via Resend. Run a final audit using Lighthouse for performance (green Core Web Vitals) and Accessibility (WCAG AA). Optimize all images with Next.js `next/image` and verify SEO meta tags on all pages.",
+        "testStrategy": "Trigger a new booking and verify the user receives an email confirmation within 1 minute. Check that admin notifications arrive upon new bookings. Run Lighthouse audit to confirm performance scores are >90 and accessibility is 100%. Verify mobile responsiveness one last time.",
+        "subtasks": []
+      }
+    ],
+    "metadata": {
+      "created": "2026-06-06T12:16:11.109Z",
+      "updated": "2026-06-06T12:30:00.000Z",
+      "description": "Tasks for master context"
+    }
+  }
+}
