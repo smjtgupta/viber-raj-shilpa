@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Card } from "@/components/ui/card";
+
+export const metadata: Metadata = {
+  title: "Jyotisha — Raj & Shilpa Mehta",
+  description: "A serious Vedic discipline — Vedic astrology (Jyotisha) consultations with Raj Mehta for insight into dharma and life direction.",
+};
 
 export default function JyotishaPage() {
   return (

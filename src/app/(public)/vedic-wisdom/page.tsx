@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import { Card } from "@/components/ui/card";
+
+export const metadata: Metadata = {
+  title: "Vedic Wisdom — Raj & Shilpa Mehta",
+  description: "Teachings for modern life — Vedic study, philosophy, and wisdom rooted in Guru parampara and daily practice.",
+};
 
 export default function VedicWisdomPage() {
   return (

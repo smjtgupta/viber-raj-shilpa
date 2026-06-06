@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { store } from "@/lib/store";
+import { sendBookingConfirmation, sendAdminNotification } from "@/lib/email";
 
 const isSandbox = process.env.NEXT_PUBLIC_SANDBOX_MODE === "true";
 
@@ -23,6 +24,16 @@ export async function POST(req: NextRequest) {
     status: "pending",
     paymentMethod: paymentMethod || null,
     notes: notes || null,
+  });
+
+  sendBookingConfirmation(booking);
+  sendAdminNotification("booking", {
+    name: booking.name,
+    email: booking.email,
+    service: booking.serviceType,
+    date: new Date(booking.dateTime).toLocaleString(),
+    amount: `$${(booking.amount / 100).toFixed(2)}`,
+    payment: booking.paymentMethod || "—",
   });
 
   if (paymentMethod === "stripe") {

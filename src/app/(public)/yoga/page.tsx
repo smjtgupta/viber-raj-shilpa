@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Card } from "@/components/ui/card";
+
+export const metadata: Metadata = {
+  title: "Yoga & Sadhana — Raj & Shilpa Mehta",
+  description: "Daily embodied practice — yoga, breathwork, and sadhana rooted in tradition. Book a private or group session with Raj or Shilpa.",
+};
 
 export default function YogaPage() {
   return (

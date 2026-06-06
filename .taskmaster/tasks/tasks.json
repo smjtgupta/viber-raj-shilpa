@@ -125,7 +125,7 @@
         "id": 10,
         "title": "Configure Email Notifications and Final Polish",
         "description": "Integrate Resend for transactional emails (booking confirmation, admin alerts) and perform final accessibility/performance audits.",
-        "status": "in-progress",
+        "status": "completed",
         "dependencies": [
           4,
           7,

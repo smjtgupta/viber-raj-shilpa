@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Meditation — Raj & Shilpa Mehta",
+  description: "The foundation of the work — meditation-first guidance for clarity, steadiness, and inner peace. Learn from Raj and Shilpa.",
+};
 
 export default function MeditationPage() {
   return (

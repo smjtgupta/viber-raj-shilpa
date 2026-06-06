@@ -1,14 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
 import { store } from "@/lib/store";
+import { sendPaymentConfirmation } from "@/lib/email";
 
 const isSandbox = process.env.NEXT_PUBLIC_SANDBOX_MODE === "true";
+
+function markPaid(bookingId: string) {
+  const booking = store.bookings.findUnique(bookingId);
+  if (!booking) return;
+  store.bookings.update(bookingId, { status: "paid" });
+  sendPaymentConfirmation(booking);
+}
 
 export async function POST(req: NextRequest) {
   if (isSandbox) {
     const body = await req.json();
     const { bookingId } = body;
     if (bookingId) {
-      store.bookings.update(bookingId, { status: "paid" });
+      markPaid(bookingId);
     }
     return NextResponse.json({ received: true });
   }
@@ -34,6 +42,8 @@ export async function POST(req: NextRequest) {
         status: "paid",
         paymentIntentId: session.payment_intent as string,
       });
+      const booking = store.bookings.findUnique(bookingId);
+      if (booking) sendPaymentConfirmation(booking);
     }
   }
 
